@@ -1,0 +1,453 @@
+/* Шрифт */
+@font-face {
+    font-family: 'Font';
+    src: url('./font/ProstoOne-Regular.ttf') format('truetype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+
+/* Цвета */
+:root {
+    --bg-color: #091120;
+    --panel-color: linear-gradient(25deg, rgba(78, 10, 156, 0.267), rgba(63, 5, 50, 0.253));
+    --text-color: #fff8f8;
+}
+
+
+
+/* Body */
+body {
+    font-family: 'Font', sans-serif;
+    
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    background-color: var(--bg-color);
+
+    color: var(--text-color);
+}
+
+
+
+/* Крутящяяся картинка на фоне */
+@keyframes rustIco {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.rustIco {
+    z-index: -100;
+    
+    position: absolute;
+
+    width: 600px;
+
+    filter: blur(30px);
+
+    animation: start 1s ease forwards;
+    animation: rustIco 5s linear infinite;
+}
+
+
+
+/* Main */
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+
+
+/* Стартовая анимация */
+@keyframes start {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+
+/* Калькулятор */
+.calculate {
+    display: grid;
+    grid-template-columns: 280px 720px;
+    grid-template-rows: 100px 1fr 1fr;
+    grid-template-areas:
+        "raid constr"
+        "arg arg"
+        "result result";
+    align-items: center;
+    justify-content: center;
+
+    background: var(--panel-color);
+
+    padding-top: 90px;
+    margin-top: 100px;
+    max-width: 1004px;
+    max-height: 800px;
+
+    border-radius: 10px;
+
+    box-shadow: 5px 5px 20px black;
+
+    animation: start 1s ease forwards;
+}
+
+/* Выбор рейды */
+.raid {
+    grid-area: raid;
+
+    margin-left: 20px;
+    margin-top: 100px;
+
+    animation: start 1s ease forwards;
+}
+
+.btnRaid button, .construction button, .result  button {
+    background: none;
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.calculate button:hover {
+    transform: scale(1.1);
+    transition: 0.2s ease;
+}
+
+.active {
+    filter: drop-shadow(5px 5px 20px rgb(46, 206, 192));
+}
+
+/* Добавления конструкций */
+.construction {
+    grid-area: constr;
+
+    margin-left: 15px;
+    margin-top: 100px;
+
+    animation: start 1s ease forwards;
+}
+
+.btnConstruction {
+    margin: 0;
+}
+
+
+
+/* Вывод конструкций который выбрали */
+.argChoice {
+    grid-area: arg;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    margin-top: 180px;
+    height: 260px;
+
+    overflow-x: auto;
+
+    display: flex;
+    align-items: start;
+    flex-wrap: wrap;
+
+    animation: start 1s ease forwards;
+}
+
+.argChoice button {
+    border: none;
+    background: none;
+
+    cursor: pointer;
+    
+    transition: 0.2s ease;
+
+    animation: start 0.2s ease forwards;
+}
+
+.argChoice button:hover {
+    transform: scale(1.1);
+    transition: 0.2s ease;
+}
+
+.clear {
+    width: 100px;
+    height: 100px;
+}
+
+
+
+/* Результат калькулятора */
+.result {
+    grid-area: result;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    height: 130px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    animation: start 1s ease forwards;
+}
+
+.raidCost {
+    margin-left: 30px;
+}
+
+.raidCost, .sulfurCost, .coalCost, .gunpowderCost {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    width: 300px;
+}
+
+.raidCost h1, .sulfurCost h1, .coalCost h1, .gunpowderCost h1 {
+    text-shadow: 0px 0px 10px black;
+}
+
+.raidCost img, .sulfurCost img, .coalCost img, .gunpowderCost img {
+    animation: start 0.2s ease forwards;
+}
+
+
+
+/* Узнать сколько стоит рейда */
+.howMuch {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr;
+    align-items: center;
+    justify-content: center;
+    grid-template-areas:
+        "raid"
+        "result";
+
+    background: var(--panel-color);
+
+    padding-top: 30px;
+    margin-top: 100px;
+    max-height: 674px;
+    width: 100%;
+    max-width: 1004px;
+    margin-left: auto;
+    margin-right: auto;
+
+    border-radius: 10px;
+
+    box-shadow: 5px 5px 20px black;
+
+    animation: start 1s ease forwards;
+}
+
+/* Выбор рейды */
+.btnHowRaid {
+    grid-area: raid;
+    display: grid;
+    grid-template-columns: 100px 100px 100px;
+    grid-template-rows: 100px 100px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btnHowRaid button {
+    background: none;
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.btnHowRaid button:hover {
+    transform: scale(1.1);
+    transition: 0.2s ease;
+}
+
+/* Результат выбора */
+.resultHowMuch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.howMuchResult:nth-child(1) {
+    margin-left: 80px;
+}
+
+.howMuchResult {
+   display: flex;
+   align-items: center;
+   margin-right: 100px;
+   width: 130px;
+}
+
+
+
+/* Фотографии подсказки */
+.img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    margin-top: 100px;
+}
+
+.img img, .img img.gif {
+    margin-top: 100px;
+    margin-bottom: 100px;
+
+    border-radius: 20px;
+    border: 2px solid var(--text-color);
+
+    animation: start 1s ease forwards;
+
+    width: 80%;
+}
+
+
+
+/* 1416 */
+@media (max-width: 1416px) { 
+    /* Глобально */
+    .h {
+        display: none;
+    }
+
+    /* Калькулятор */
+    .calculate {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto; 
+        grid-template-areas:
+            "raid"
+            "constr"
+            "arg"
+            "result";
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+        margin-top: 50px;
+        margin-left: auto; 
+        margin-right: auto;
+        
+        width: 90%;
+        max-width: none;
+        max-height: none;
+    }
+
+    .raid, .construction {
+        margin: 0 auto 0 auto;
+        margin-top: 30px;
+        margin-bottom: 30px;
+
+        max-width: none;
+        width: auto;
+    }
+
+    .btnConstruction, .btnRaid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .argChoice {
+        border-radius: 20px;
+
+        margin-top: 10px;
+    }
+
+    .result {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center; 
+        
+        width: 100%; 
+
+        margin-top: 20px;
+        height: auto;
+        padding: 15px 0;
+
+        border-radius: 20px;
+    }
+
+    .raidCost, .sulfurCost, .coalCost, .gunpowderCost {
+        margin: 10px;
+    }
+
+    .rustIco {
+        width: 80%;
+    }
+
+
+
+    /* Узнать сколько стоит рейда */
+    .howMuch {
+        width: 90%;
+        height: auto;
+        max-width: none;
+    }
+
+    .btnHowRaid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .resultHowMuch {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center; 
+        
+        width: 100%; 
+
+        margin-top: 20px;
+        height: auto;
+        padding: 15px 0;
+
+        border-radius: 20px;
+    }
+
+    .howMuchResult:nth-child(1) {
+        margin-left: 0px;
+    }
+}
+
+/* 310 */
+@media (max-width: 310px) {
+    /* Калькулятор */
+    .calculate {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+    
+    .argChoice, .result {
+        width: 90%;
+    }
+}

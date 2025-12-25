@@ -1,0 +1,188 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" href="./img/rustIco/rustIco.png" type="image/png">
+        <title>Calculate raid</title>
+
+        <link rel="stylesheet" href="./style/style.css">
+    </head>
+    <body>
+        <div class="wrapper">
+            <main>
+
+                <!-- Калькулятор -->
+                <section class="calculate">
+                    
+                    <!-- Выбор рейды -->
+                    <div class="raid">
+                        <div class="btnRaid">
+                            <button id="rocket" class="active">
+                                <img src="./img/raid/rocket.png" alt="Кнопка" width="100">
+                            </button>
+                            <button id="c4">
+                                <img src="./img/raid/c4.png" alt="Кнопка" width="100">
+                            </button>
+                            <button id="ammoExplosives">
+                                <img src="./img/raid/expAmmp.png" alt="Кнопка" width="100">
+                            </button>
+                            <button id="propan">
+                                <img src="./img/raid/propan.webp" alt="Кнопка" width="100">
+                            </button>
+                            <button id="sochel">
+                                <img src="./img/raid/sachel.webp" alt="Кнопка" width="100">
+                            </button>
+                            <button id="bobovka">
+                                <img src="./img/raid/bobovka.webp" alt="Кнопка" width="100">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Добавления конструкций -->
+                    <div class="construction">
+                        <div class="btnConstruction">
+                            <button id="mvkWals">
+                                <img draggable="false" src="./img/construction/mvk.png" alt="Кнопка" width="100">
+                            </button>
+                            <button id="metallWals">
+                                <img draggable="false" src="./img/construction/metall.webp" alt="Кнопка" width="100">
+                            </button>
+                            <button id="stoneWals">
+                                <img draggable="false" src="./img/construction/stone.webp" alt="Кнопка" width="100">
+                            </button>
+                            <button id="woodWals">
+                                <img draggable="false" src="./img/construction/wood.webp" alt="Кнопка" width="100">
+                            </button>
+
+
+                            <button id="mvkDoor">
+                                <img draggable="false" src="./img/construction/mvkDoor.webp" alt="Кнопка" width="100">
+                            </button>
+                            <button id="garageDoor">
+                                <img draggable="false" src="./img/construction/garageDoor.webp" alt="Кнопка" width="100">
+                            </button>
+                            <button id="metallDoor">
+                                <img draggable="false" src="./img/construction/metallDoor.webp" alt="Кнопка" width="100">
+                            </button>
+                            <button id="woodDoor">
+                                <img draggable="false" src="./img/construction/woodDoor.webp" alt="Кнопка" width="100">
+                            </button>
+
+                            
+                            <button id="vitrina">
+                                <img draggable="false" src="./img/construction/vitrina.png" alt="Кнопка" width="100">
+                            </button>
+                            <button id="windowWood">
+                                <img draggable="false" src="./img/construction/wall.window.bars.wood.png" alt="Кнопка" width="100">
+                            </button>
+                            <button id="windowMetall">
+                                <img draggable="false" src="./img/construction/window.png" alt="Кнопка" width="100">
+                            </button>
+                            <button id="windowMetall">
+                                <img draggable="false" src="./img/construction/wall.window.glass.reinforced.png" alt="Кнопка" width="100">
+                            </button>
+                            <button id="ironLoophole">
+                                <img draggable="false" src="./img/construction/shutter.metal.embrasure.b.png" alt="Кнопка" width="100">
+                            </button>
+                            <button id="windowMvk">
+                                <img draggable="false" src="./img/construction/wall.window.bars.toptier.png" alt="Кнопка" width="100">
+                            </button>
+
+                            <button id="woodbigWalls">
+                                <img draggable="false" src="./img/construction/wall.external.high.png" alt="Кнопка" width="100">
+                            </button>
+                            <button id="stonebigWalls">
+                                <img draggable="false" src="./img/construction/wall.external.high.stone.png" alt="Кнопка" width="100">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Вывод конструкций который выбрали -->
+                    <div class="argChoice">
+                        <button id="clear">
+                            <img class="image" draggable="false" src="./img/construction/hammer.png" alt="Кнопка" width="100">
+                        </button>
+                    </div>
+                    
+                    <!-- Результат калькулятора -->
+                    <div class="result">
+                        <div class="raidCost">
+                            <img draggable="false" src="./img/raid/rocket.png" alt="Рейда" width="100">
+                            <h1>0</h1>
+                        </div>
+                        <div class="sulfurCost">
+                            <img draggable="false" src="./img/raid/sulfur.png" alt="Сера" width="100">
+                            <h1>0</h1>
+                        </div>
+                        <div class="coalCost">
+                            <img draggable="false" src="./img/raid/coal.png" alt="Уголь" width="100">
+                            <h1>0</h1>
+                        </div>
+                        <h1 class="h">=</h1>
+                        <div class="gunpowderCost">
+                            <img draggable="false" src="./img/raid/gunpowder.png" alt="Порох" width="100">
+                            <h1>0</h1>
+                        </div>
+                    </div>
+                    
+                    <!-- Крутящяяся картинка на фоне -->
+                    <img class="rustIco" src="./img/rustIco/rustIco.png" alt="">
+
+                </section>
+                
+                <!-- Узнать сколько стоит рейда -->
+                <section class="howMuch">
+                    
+                    <!-- Выбор рейды -->
+                    <div class="btnHowRaid">
+                        <button id="rocket" class="active">
+                            <img src="./img/raid/rocket.png" alt="Кнопка" width="100">
+                        </button>
+                        <button id="c4">
+                            <img src="./img/raid/c4.png" alt="Кнопка" width="100">
+                        </button>
+                        <button id="ammoExplosives">
+                            <img src="./img/raid/expAmmp.png" alt="Кнопка" width="100">
+                        </button>
+                        <button id="propan">
+                            <img src="./img/raid/propan.webp" alt="Кнопка" width="100">
+                        </button>
+                        <button id="sochel">
+                            <img src="./img/raid/sachel.webp" alt="Кнопка" width="100">
+                        </button>
+                        <button id="bobovka">
+                            <img src="./img/raid/bobovka.webp" alt="Кнопка" width="100">
+                        </button>
+                    </div>
+
+                    <!-- Результат выбора -->
+                    <div class="resultHowMuch">
+                        <div class="howMuchResult">
+                            <img draggable="false" src="./img/raid/sulfur.png" alt="Сера" width="100">
+                            <h1 class="sulfurResult">1400</h1>
+                        </div>
+                        <div class="howMuchResult">
+                            <img draggable="false" src="./img/raid/coal.png" alt="Уголь" width="100">
+                            <h1 class="coalResult">2100</h1>
+                        </div>
+                        <h1 class="h">=</h1>
+                        <div class="howMuchResult">
+                            <img draggable="false" src="./img/raid/gunpowder.png" alt="Порох" width="100">
+                            <h1 class="gunpowderResult">700</h1>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Фотографии подсказки -->
+                <section class="img">
+                    <img src="./img/rustHelps/card.png" alt="helps">
+                    <img src="./img/rustHelps/image.png" alt="helps">
+                    <img class="gif" src="./img/fun/rust-dance-wipe-hype.gif" alt="fun">
+                </section>
+            </main>
+        </div>
+        
+        <script src="./script/main.js"></script>
+    </body>
+    </html>
