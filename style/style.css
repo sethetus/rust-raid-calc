@@ -11,7 +11,7 @@
 /* Цвета */
 :root {
     --bg-color: #091120;
-    --panel-color: linear-gradient(25deg, rgba(78, 10, 156, 0.267), rgba(63, 5, 50, 0.253));
+    --panel-color: linear-gradient(25deg, rgba(0, 0, 0, 0.267), rgba(1, 1, 1, 0.253));
     --text-color: #fff8f8;
 }
 
@@ -133,7 +133,7 @@ main {
 }
 
 .active {
-    filter: drop-shadow(5px 5px 20px rgb(46, 206, 192));
+    filter: drop-shadow(5px 5px 20px rgba(213, 213, 213, 0.894));
 }
 
 /* Добавления конструкций */
